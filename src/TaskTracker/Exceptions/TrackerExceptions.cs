@@ -16,4 +16,12 @@ public class TaskNotFoundException(int id) : TrackerException($"There is no task
 public class DuplicateIdException(int id) : TrackerException($"ID {id} is already in use.");
 
 /// <summary>A data file could not be read or written.</summary>
-public class DataFileException(string message, Exception? inner = null) : TrackerException(message, inner);
+public class DataFileException(string message, Exception? inner = null, string? backupName = null)
+    : TrackerException(message, inner)
+{
+    /// <summary>
+    /// The copy made of a damaged file, or null if there is none. Without a copy it is not
+    /// safe to carry on, because the next save would replace the original file.
+    /// </summary>
+    public string? BackupName { get; } = backupName;
+}

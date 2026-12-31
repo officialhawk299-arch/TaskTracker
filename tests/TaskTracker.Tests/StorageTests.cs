@@ -59,13 +59,17 @@ public class StorageTests
     [DataRow("[{\"id\":1,\"title\":\"No kind\"}]")]
     [DataRow("[{\"kind\":\"general\",\"id\":1,\"title\":\"No due date\",\"project\":\"P\",\"assignee\":\"S\",\"priority\":\"Low\"}]")]
     [DataRow("[{\"kind\":\"general\",\"id\":1,\"title\":\"\",\"project\":\"P\",\"assignee\":\"S\",\"dueDate\":\"2027-01-01\",\"priority\":\"Low\"}]")]
+    [DataRow("[{\"kind\":\"general\",\"id\":1,\"title\":\"A\",\"project\":\"P\",\"assignee\":\"S\",\"dueDate\":\"2027-01-01\",\"priority\":\"Low\"},"
+        + "{\"kind\":\"general\",\"id\":1,\"title\":\"B\",\"project\":\"P\",\"assignee\":\"S\",\"dueDate\":\"2027-01-01\",\"priority\":\"Low\"}]")]
     public void Load_DamagedFile_ReportsErrorAndKeepsBackup(string content)
     {
         File.WriteAllText(FilePath, content);
 
-        Assert.ThrowsExactly<DataFileException>(() => new JsonFileStore<TaskItem>(FilePath).Load());
+        var error = Assert.ThrowsExactly<DataFileException>(
+            () => new JsonFileStore<TaskItem>(FilePath).Load());
 
         string backup = Directory.GetFiles(_folder, "*.corrupt-*").Single();
+        Assert.AreEqual(Path.GetFileName(backup), error.BackupName);
         Assert.AreEqual(content, File.ReadAllText(backup));
     }
 }

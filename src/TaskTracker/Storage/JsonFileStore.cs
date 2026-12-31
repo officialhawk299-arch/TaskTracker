@@ -1,11 +1,12 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using TaskTracker.Exceptions;
+using TaskTracker.Models;
 
 namespace TaskTracker.Storage;
 
 /// <summary>Stores records in a JSON file.</summary>
-public class JsonFileStore<T>(string filePath) : IDataStore<T>
+public class JsonFileStore<T>(string filePath) : IDataStore<T> where T : IIdentifiable
 {
     private static readonly JsonSerializerOptions Options = new()
     {
@@ -32,6 +33,8 @@ public class JsonFileStore<T>(string filePath) : IDataStore<T>
                 ?? throw new JsonException("The file does not contain a list.");
             if (items.Contains(default))
                 throw new JsonException("The list contains an empty record.");
+            if (items.DistinctBy(item => item!.Id).Count() != items.Count)
+                throw new JsonException("Two records have the same ID.");
             return items!;
         }
         // NotSupportedException: a record has no "kind". TrackerException: a value breaks a task rule.
@@ -39,7 +42,7 @@ public class JsonFileStore<T>(string filePath) : IDataStore<T>
         {
             string backup = BackUpDamagedFile();
             throw new DataFileException(
-                $"{Path.GetFileName(filePath)} is damaged and could not be read. A copy was kept as {backup}.", ex);
+                $"{Path.GetFileName(filePath)} is damaged and could not be read. A copy was kept as {backup}.", ex, backup);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
