@@ -1,0 +1,64 @@
+@startuml
+title Task & Project Tracker - Sequence diagram: adding a task
+skinparam shadowing false
+autonumber
+actor User
+participant ":ConsoleMenu" as Menu
+participant ":InputReader" as Reader
+participant ":TaskService" as Service
+participant ":TaskItemFactory" as Factory
+participant "task:TaskItem" as Task
+participant ":InMemoryRepository" as Repo
+participant ":JsonFileStore" as Store
+participant ":ActivityLogObserver" as Observer
+participant ":TextFileLog" as Log
+
+User -> Menu : choose "Add a task"
+activate Menu
+loop for each detail
+  Menu -> Reader : ReadChoice / ReadText / ReadDate
+  activate Reader
+  Reader -> User : show question
+  User --> Reader : answer
+  Reader --> Menu : checked value
+  deactivate Reader
+end
+Menu -> Service : AddTask(kind, details)
+activate Service
+Service -> Service : NextId()
+Service -> Factory : Create(kind, id, details)
+activate Factory
+create Task
+Factory -> Task : new (subclass chosen by kind)
+alt details are valid
+  Factory --> Service : task
+  deactivate Factory
+  Service -> Repo : Add(task)
+  Service -> Repo : GetAll()
+  Repo --> Service : all tasks
+  Service -> Store : Save(all tasks)
+  activate Store
+  Store -> Store : write tasks.json
+  Store --> Service
+  deactivate Store
+  loop for each observer
+    Service -> Observer : OnTaskChanged(description)
+    activate Observer
+    Observer -> Log : Info(description)
+    Observer --> Service
+    deactivate Observer
+  end
+  Service --> Menu : task
+  Menu --> User : "Added task {id}."
+else a value breaks a rule
+  activate Factory
+  Task --> Factory : InvalidTaskException
+  Factory --> Service : InvalidTaskException
+  deactivate Factory
+  Service --> Menu : InvalidTaskException
+  deactivate Service
+  Menu -> Log : Error(message)
+  Menu --> User : "Problem: {message}"
+end
+deactivate Menu
+@enduml
