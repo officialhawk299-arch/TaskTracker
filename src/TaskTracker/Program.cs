@@ -1,2 +1,3 @@
-﻿// See https://aka.ms/new-console-template for more information
-Console.WriteLine("Hello, World!");
+using TaskTracker;
+
+return TrackerApp.Run(AppPaths.FindDataFolder(), Console.In, Console.Out);

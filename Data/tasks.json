@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "bug",
+    "severity": "Blocker",
+    "id": 1,
+    "title": "Login page crashes",
+    "project": "Website",
+    "assignee": "Sam",
+    "dueDate": "2026-12-28",
+    "priority": "High",
+    "state": "Done"
+  },
+  {
+    "kind": "feature",
+    "estimatedHours": 20,
+    "id": 2,
+    "title": "Add dark mode",
+    "project": "Website",
+    "assignee": "Asha",
+    "dueDate": "2027-01-20",
+    "priority": "Medium",
+    "state": "ToDo"
+  },
+  {
+    "kind": "general",
+    "id": 3,
+    "title": "Write user guide",
+    "project": "Mobile App",
+    "assignee": "Ben",
+    "dueDate": "2027-01-02",
+    "priority": "Low",
+    "state": "ToDo"
+  },
+  {
+    "kind": "general",
+    "id": 4,
+    "title": "Plan sprint",
+    "project": "Mobile App",
+    "assignee": "Ben",
+    "dueDate": "2027-01-20",
+    "priority": "Critical",
+    "state": "ToDo"
+  }
+]
