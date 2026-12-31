@@ -65,7 +65,6 @@ package Storage {
     + Count: int {readOnly}
     + Add(item: T): void
     + Remove(id: int): bool
-    + Find(id: int): T
     + GetAll(): List<T>
   }
   class "InMemoryRepository<T>" as InMemoryRepository {

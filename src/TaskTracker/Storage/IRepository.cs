@@ -8,7 +8,6 @@ public interface IRepository<T> where T : IIdentifiable
     int Count { get; }
     void Add(T item);
     bool Remove(int id);
-    T? Find(int id);
 
     /// <summary>All records, in ID order.</summary>
     List<T> GetAll();

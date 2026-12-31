@@ -21,8 +21,6 @@ public class InMemoryRepository<T> : IRepository<T> where T : class, IIdentifiab
 
     public bool Remove(int id) => _items.Remove(id);
 
-    public T? Find(int id) => _items.GetValueOrDefault(id);
-
     // A new list, so callers cannot change the repository by accident.
     public List<T> GetAll() => [.. _items.Values];
 }
