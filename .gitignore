@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+.DS_Store
+# Created while the program runs
+Data/*.txt
+Data/*.csv
+Data/*.tmp
+Data/*.corrupt-*
