@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using TaskTracker.Exceptions;
 
 namespace TaskTracker.Models;
@@ -7,6 +8,7 @@ public sealed class BugTask : TaskItem
 {
     public BugSeverity Severity { get; }
 
+    [JsonIgnore]
     public override TaskKind Kind => TaskKind.Bug;
 
     public BugTask(int id, string title, string project, string assignee, DateOnly dueDate,

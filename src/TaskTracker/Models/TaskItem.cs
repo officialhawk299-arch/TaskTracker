@@ -24,7 +24,10 @@ public abstract class TaskItem : IIdentifiable
     public TaskPriority Priority { get; private set; }
     public TaskState State { get; private set; }
 
-    /// <summary>The kind of task, chosen by each subclass.</summary>
+    /// <summary>
+    /// The kind of task, chosen by each subclass. Each override needs its own [JsonIgnore]
+    /// because the attribute is not inherited, and "kind" is already used as the JSON type label.
+    /// </summary>
     [JsonIgnore]
     public abstract TaskKind Kind { get; }
 

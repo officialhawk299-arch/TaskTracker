@@ -1,0 +1,2 @@
+Captured 2026-12-31 17:43: same test after the fix
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 45 ms - TaskTracker.Tests.dll (net10.0)

@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using TaskTracker.Exceptions;
 
 namespace TaskTracker.Models;
@@ -9,6 +10,7 @@ public sealed class FeatureTask : TaskItem
 
     public int EstimatedHours { get; }
 
+    [JsonIgnore]
     public override TaskKind Kind => TaskKind.Feature;
 
     public FeatureTask(int id, string title, string project, string assignee, DateOnly dueDate,
