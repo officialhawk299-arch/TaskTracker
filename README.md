@@ -63,4 +63,4 @@ The UML diagrams are in [docs/uml](docs/uml). The `.puml` files are the editable
 
 ## Use of AI
 
-The code, tests, diagrams and first drafts of the documents were written with Claude (Anthropic). Commits it wrote are marked `Co-Authored-By: Claude`.
+The code, tests, diagrams and first drafts of the documents were written with Claude (Anthropic).
