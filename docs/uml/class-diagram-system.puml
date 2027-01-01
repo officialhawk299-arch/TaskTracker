@@ -10,7 +10,7 @@ package UI {
     + Run(): void
   }
   class InputReader {
-    + ReadText(question, current): string
+    + ReadText(question, current, maxLength): string
     + ReadNumber(question, minimum, maximum): int
     + ReadDate(question, current): DateOnly
     + ReadChoice<T>(question, current): T

@@ -17,16 +17,19 @@ public class InputReader(TextReader input, TextWriter output)
     public const string DateFormat = "yyyy-MM-dd";
 
     /// <summary>Reads a line. If a current value is given, pressing Enter keeps it.</summary>
-    public string ReadText(string question, string? current = null)
+    public string ReadText(string question, string? current = null, int maxLength = int.MaxValue)
     {
         while (true)
         {
             string answer = Ask(question, current);
-            if (answer.Length > 0)
+            if (answer.Length > maxLength)
+                output.WriteLine($"  Please use {maxLength} characters or fewer. You typed {answer.Length}.");
+            else if (answer.Length > 0)
                 return answer;
-            if (current is not null)
+            else if (current is not null)
                 return current;
-            output.WriteLine("  Please type something.");
+            else
+                output.WriteLine("  Please type something.");
         }
     }
 

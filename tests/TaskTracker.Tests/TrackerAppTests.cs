@@ -32,6 +32,14 @@ public class TrackerAppTests
     }
 
     [TestMethod]
+    public void LongTitle_IsAskedForAgainStraightAway()
+    {
+        string screen = Run("1", "1", new string('x', 81), "Short title", "Website", "Sam", "2027-01-31", "2", "0").Screen;
+        Assert.Contains("Please use 80 characters or fewer. You typed 81.", screen);
+        Assert.Contains("Added task 1.", screen);
+    }
+
+    [TestMethod]
     public void InputEndingEarly_ClosesTheProgramNormally()
     {
         (int exitCode, string screen) = Run("1", "1", "Half a task");

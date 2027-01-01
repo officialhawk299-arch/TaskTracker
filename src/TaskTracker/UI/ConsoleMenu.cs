@@ -104,7 +104,7 @@ public class ConsoleMenu
     {
         var kind = _reader.ReadChoice<TaskKind>("Kind");
         var details = new TaskDetails(
-            _reader.ReadText("Title"),
+            _reader.ReadText("Title", maxLength: TaskItem.MaxTitleLength),
             _reader.ReadText("Project"),
             _reader.ReadText("Assignee"),
             _reader.ReadDate("Due date"),
@@ -124,7 +124,7 @@ public class ConsoleMenu
         TaskItem task = AskForTask();
         _output.WriteLine("Press Enter to keep the current value.");
         _tasks.UpdateTask(task.Id,
-            _reader.ReadText("Title", task.Title),
+            _reader.ReadText("Title", task.Title, TaskItem.MaxTitleLength),
             _reader.ReadText("Project", task.Project),
             _reader.ReadText("Assignee", task.Assignee),
             _reader.ReadDate("Due date", task.DueDate),

@@ -59,7 +59,6 @@ The UML diagrams are in [docs/uml](docs/uml). The `.puml` files are the editable
 
 - One person uses it at a time; two copies running together would overwrite each other's changes.
 - If the task with the highest ID is deleted, the next new task reuses that ID.
-- A title that is too long is only rejected after the whole form is filled in.
 - If a save fails, the change stays in memory until a later save works.
 
 ## Use of AI
