@@ -2,8 +2,6 @@
 
 These cards are on the [Trello board](https://trello.com/b/piFjr7c3/cet2007-task-tracker), which was set up on 1 January 2027. The status shown is the real status on 1 January 2027.
 
-- **Use the real dates.** Claude built the "Done" cards on the dates shown. Don't change them to other dates.
-- **Keep it up to date.** Move a card when you really start or finish it, and take a screenshot each time.
 
 Lists: **Backlog, To Do, Doing, Done**
 
