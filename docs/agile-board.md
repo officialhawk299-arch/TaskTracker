@@ -29,9 +29,9 @@ Lists: **Backlog, To Do, Doing, Done**
 | Never reuse an ID | As a manager, I want IDs to stay unique so that the log is never confusing. | After deleting the newest task, the next task gets a new number, even after a restart | Done 1 January, `140a7f9` |
 | Filter by status | As a user, I want to list only tasks in one status so that long lists are easier to read. | The menu offers a status and shows only matching tasks | Done 1 January, `a32ad5c` |
 | Learn the code | I can explain each folder and pattern without notes | I can answer the practice questions in the walkthrough | To do |
-| Debug a bug in Visual Studio | I have breakpoint, watch and call stack screenshots | The reflection is in my own words | To do |
+| Debug a bug in Visual Studio | I have breakpoint, watch and call stack screenshots | The reflection is in my own words | Doing: screenshots taken, reflection still to write |
 | Put the project on GitHub | The repository, commits and README are visible | https://github.com/officialhawk299-arch/TaskTracker | Done, 1 Jan 2027 |
-| Finish the design document | Every [ADD] and [WRITE] marker is replaced | | To do |
+| Finish the design document | Every [ADD] and [WRITE] marker is replaced | | Doing |
 | Record the screencast | It is under 10 minutes and covers Task 4 | | To do |
 
 ## Backlog: real improvements still to make
