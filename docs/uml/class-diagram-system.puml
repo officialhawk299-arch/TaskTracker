@@ -33,6 +33,7 @@ package Services {
     + GetAll(): List<TaskItem>
     + GetById(id): TaskItem
     + SearchText(text): List<TaskItem>
+    + GetByState(state: TaskState): List<TaskItem>
     + GetSorted(strategy: ITaskSortStrategy): List<TaskItem>
     + GetOverdue(): List<TaskItem>
     + GetUpcoming(days): List<TaskItem>

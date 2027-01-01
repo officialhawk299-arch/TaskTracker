@@ -32,6 +32,7 @@ public class ConsoleMenu
         [
             ("Add a task", AddTask),
             ("List all tasks", () => Show(_tasks.GetAll())),
+            ("List tasks by status", ListByStatus),
             ("Edit a task", EditTask),
             ("Change a task's status", ChangeStatus),
             ("Delete a task", DeleteTask),
@@ -118,6 +119,8 @@ public class ConsoleMenu
         TaskItem task = _tasks.AddTask(kind, details);
         _output.WriteLine($"Added task {task.Id}.");
     }
+
+    private void ListByStatus() => Show(_tasks.GetByState(_reader.ReadChoice<TaskState>("Status")));
 
     private void EditTask()
     {

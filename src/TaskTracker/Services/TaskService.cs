@@ -80,6 +80,9 @@ public class TaskService(
             || task.Assignee.Contains(wanted, StringComparison.CurrentCultureIgnoreCase));
     }
 
+    public List<TaskItem> GetByState(TaskState state) =>
+        SearchAlgorithms.LinearSearch(repository.GetAll(), task => task.State == state);
+
     public List<TaskItem> GetSorted(ITaskSortStrategy strategy) =>
         SortAlgorithms.MergeSort(repository.GetAll(), strategy);
 

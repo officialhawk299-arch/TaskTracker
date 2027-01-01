@@ -6,7 +6,7 @@ Read this beside the code. Each part says what to look at and how to explain it.
 
 1. `Program.cs` starts `TrackerApp.Run`, which creates the parts and connects them.
 2. `ConsoleMenu.AddTask` asks the questions through `InputReader`, which repeats a question until the answer is valid.
-3. `TaskService.AddTask` works out the next ID and asks `TaskItemFactory` for the right kind of task.
+3. `TaskService.AddTask` gets the next ID from `FileIdSequence`, which remembers the last ID used, and asks `TaskItemFactory` for the right kind of task.
 4. The `TaskItem` constructor checks the rules. A broken rule throws `InvalidTaskException`.
 5. The service puts the task in the repository, saves everything to JSON, then tells its observers.
 6. `ActivityLogObserver` writes the line in the log.
@@ -35,7 +35,7 @@ The sequence diagram shows the same steps.
 
 - **Binary search** (`GetById`) halves the list each time, so it needs IDs in order. `SortedDictionary` keeps them in order. The dictionary could look up an ID directly, and copying the list first takes O(n) time. Binary search is written by hand here to show the algorithm.
 - **Linear search** (`SearchText`) checks every task, because matching text could be anywhere.
-- **Merge sort** is O(n log n) and stable. **Insertion sort** is O(n²) at worst, but it can win on short or nearly sorted lists. Menu option 11 counts the comparisons on your own tasks.
+- **Merge sort** is O(n log n) and stable. **Insertion sort** is O(n²) at worst, but it can win on short or nearly sorted lists. Menu option 12 counts the comparisons on your own tasks.
 
 ## When things go wrong
 

@@ -42,7 +42,7 @@ public class TrackerAppTests
     [TestMethod]
     public void DeletedId_IsNotReusedAfterRestart()
     {
-        Run([.. AddGeneralTask, "5", "1", "y", "0"]);
+        Run([.. AddGeneralTask, "6", "1", "y", "0"]);
         Assert.Contains("Added task 2.", Run([.. AddGeneralTask, "0"]).Screen);
     }
 

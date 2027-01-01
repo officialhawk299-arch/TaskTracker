@@ -5,7 +5,7 @@ A C# console program that helps a small team keep track of its work. It was made
 ## What it does
 
 - Adds, edits, deletes and lists tasks. A task can be a general task, a bug or a feature.
-- Moves tasks between to-do, in progress and done.
+- Moves tasks between to-do, in progress and done, and lists the tasks in one status.
 - Finds a task by ID, or searches by title, project or assignee.
 - Sorts by due date, priority or urgency score.
 - Shows overdue tasks and tasks due in the next 7 days, and exports them to TXT or CSV.

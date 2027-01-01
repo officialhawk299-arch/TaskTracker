@@ -73,6 +73,18 @@ public class TaskServiceTests
     }
 
     [TestMethod]
+    public void GetByState_ReturnsOnlyMatchingTasks()
+    {
+        Add("Waiting");
+        int started = Add("Started").Id;
+        _service.ChangeState(started, TaskState.InProgress);
+
+        CollectionAssert.AreEqual(new[] { started },
+            _service.GetByState(TaskState.InProgress).Select(t => t.Id).ToArray());
+        Assert.IsEmpty(_service.GetByState(TaskState.Done));
+    }
+
+    [TestMethod]
     public void OverdueAndUpcoming_SplitTasksByDueDate()
     {
         Add("Late", -1);
