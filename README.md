@@ -61,6 +61,4 @@ The UML diagrams are in [docs/uml](docs/uml). The `.puml` files are the editable
 - One person uses it at a time; two copies running together would overwrite each other's changes.
 - If a save fails, the change stays in memory until a later save works.
 
-## Use of AI
 
-The code, tests, diagrams and first drafts of the documents were written with Claude (Anthropic).
