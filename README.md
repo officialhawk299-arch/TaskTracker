@@ -26,6 +26,7 @@ The program keeps its files in the `Data` folder next to the solution:
 | File | Contents |
 |---|---|
 | `tasks.json` | Saved tasks. The repository includes four example tasks. |
+| `last-id.txt` | The last ID used, so IDs are never repeated |
 | `activity-log.txt` | Dated record of changes and errors |
 | `report-*.txt`, `report-*.csv` | Exported reports |
 
@@ -58,7 +59,6 @@ The UML diagrams are in [docs/uml](docs/uml). The `.puml` files are the editable
 ## Known limits
 
 - One person uses it at a time; two copies running together would overwrite each other's changes.
-- If the task with the highest ID is deleted, the next new task reuses that ID.
 - If a save fails, the change stays in memory until a later save works.
 
 ## Use of AI

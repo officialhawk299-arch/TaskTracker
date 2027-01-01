@@ -19,6 +19,7 @@ public static class TrackerApp
         var service = new TaskService(
             new InMemoryRepository<TaskItem>(),
             new JsonFileStore<TaskItem>(Path.Combine(dataFolder, "tasks.json")),
+            new FileIdSequence(Path.Combine(dataFolder, "last-id.txt")),
             new TaskItemFactory(),
             TimeProvider.System);
         service.Subscribe(new ActivityLogObserver(log));

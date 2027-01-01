@@ -40,6 +40,21 @@ public class TrackerAppTests
     }
 
     [TestMethod]
+    public void DeletedId_IsNotReusedAfterRestart()
+    {
+        Run([.. AddGeneralTask, "5", "1", "y", "0"]);
+        Assert.Contains("Added task 2.", Run([.. AddGeneralTask, "0"]).Screen);
+    }
+
+    [TestMethod]
+    public void DamagedIdFile_FallsBackToTheSavedTasks()
+    {
+        Run([.. AddGeneralTask, "0"]);
+        File.WriteAllText(Path.Combine(_folder, "last-id.txt"), "abc");
+        Assert.Contains("Added task 2.", Run([.. AddGeneralTask, "0"]).Screen);
+    }
+
+    [TestMethod]
     public void InputEndingEarly_ClosesTheProgramNormally()
     {
         (int exitCode, string screen) = Run("1", "1", "Half a task");

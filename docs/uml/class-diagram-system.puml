@@ -36,7 +36,7 @@ package Services {
     + GetSorted(strategy: ITaskSortStrategy): List<TaskItem>
     + GetOverdue(): List<TaskItem>
     + GetUpcoming(days): List<TaskItem>
-    - NextId(): int
+    - HighestId(): int
     - SaveAndNotify(description): void
   }
   interface ITaskObserver {
@@ -70,6 +70,13 @@ package Storage {
   class "InMemoryRepository<T>" as InMemoryRepository {
     - _items: SortedDictionary<int, T>
   }
+  interface IIdSequence {
+    + Next(highestInUse: int): int
+    + MarkUsed(id: int): void
+  }
+  class FileIdSequence {
+    - filePath: string
+  }
   interface "IDataStore<T>" as IDataStore {
     + Load(): List<T>
     + Save(items: IReadOnlyCollection<T>): void
@@ -101,6 +108,8 @@ ConsoleMenu *--> InputReader
 ConsoleMenu *--> TaskTablePrinter
 TaskService --> IRepository
 TaskService --> IDataStore
+TaskService --> IIdSequence
+IIdSequence <|.. FileIdSequence
 TaskService --> TaskItemFactory
 TaskService o--> "0..*" ITaskObserver : - _observers
 ITaskObserver <|.. ActivityLogObserver

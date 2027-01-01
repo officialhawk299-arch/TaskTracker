@@ -9,6 +9,7 @@ participant ":TaskService" as Service
 participant ":TaskItemFactory" as Factory
 participant "task:TaskItem" as Task
 participant ":InMemoryRepository" as Repo
+participant ":FileIdSequence" as Ids
 participant ":JsonFileStore" as Store
 participant ":ActivityLogObserver" as Observer
 participant ":TextFileLog" as Log
@@ -25,7 +26,8 @@ loop for each detail
 end
 Menu -> Service : AddTask(kind, details)
 activate Service
-Service -> Service : NextId()
+Service -> Ids : Next(highest ID in use)
+Ids --> Service : id
 Service -> Factory : Create(kind, id, details)
 activate Factory
 create Task
@@ -33,6 +35,7 @@ Factory -> Task : new (subclass chosen by kind)
 alt details are valid
   Factory --> Service : task
   deactivate Factory
+  Service -> Ids : MarkUsed(id)
   Service -> Repo : Add(task)
   Service -> Repo : GetAll()
   Repo --> Service : all tasks

@@ -10,12 +10,13 @@ namespace TaskTracker.Tests;
 public class TaskServiceTests
 {
     private readonly FakeStore _store = new();
+    private readonly FakeIds _ids = new();
     private readonly RecordingObserver _observer = new();
     private readonly TaskService _service;
 
     public TaskServiceTests()
     {
-        _service = new TaskService(new InMemoryRepository<TaskItem>(), _store, new TaskItemFactory(), new FixedClock());
+        _service = new TaskService(new InMemoryRepository<TaskItem>(), _store, _ids, new TaskItemFactory(), new FixedClock());
         _service.Subscribe(_observer);
     }
 
@@ -38,6 +39,7 @@ public class TaskServiceTests
         Assert.ThrowsExactly<InvalidTaskException>(() => Add(""));
         Assert.IsEmpty(_service.GetAll());
         Assert.IsEmpty(_observer.Messages);
+        Assert.AreEqual(1, Add("Valid").Id);
     }
 
     [TestMethod]
@@ -88,6 +90,13 @@ public class TaskServiceTests
         public List<TaskItem> Saved { get; set; } = [];
         public List<TaskItem> Load() => Saved;
         public void Save(IReadOnlyCollection<TaskItem> items) => Saved = [.. items];
+    }
+
+    private sealed class FakeIds : IIdSequence
+    {
+        private int _lastUsed;
+        public int Next(int highestInUse) => Math.Max(_lastUsed, highestInUse) + 1;
+        public void MarkUsed(int id) => _lastUsed = id;
     }
 
     private sealed class RecordingObserver : ITaskObserver

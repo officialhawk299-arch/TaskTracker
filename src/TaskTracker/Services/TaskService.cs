@@ -14,6 +14,7 @@ namespace TaskTracker.Services;
 public class TaskService(
     IRepository<TaskItem> repository,
     IDataStore<TaskItem> store,
+    IIdSequence ids,
     TaskItemFactory factory,
     TimeProvider clock)
 {
@@ -32,7 +33,9 @@ public class TaskService(
 
     public TaskItem AddTask(TaskKind kind, TaskDetails details)
     {
-        TaskItem task = factory.Create(kind, NextId(), details);
+        // The ID is only marked as used once the details have passed the checks.
+        TaskItem task = factory.Create(kind, ids.Next(HighestId()), details);
+        ids.MarkUsed(task.Id);
         repository.Add(task);
         SaveAndNotify($"Added {kind} task {task.Id} \"{task.Title}\" for {task.Assignee}");
         return task;
@@ -87,7 +90,7 @@ public class TaskService(
     private List<TaskItem> SortByDueDate(Predicate<TaskItem> matches) =>
         SortAlgorithms.MergeSort(SearchAlgorithms.LinearSearch(repository.GetAll(), matches), new DueDateSort());
 
-    private int NextId() => repository.Count == 0 ? 1 : repository.GetAll()[^1].Id + 1;
+    private int HighestId() => repository.Count == 0 ? 0 : repository.GetAll()[^1].Id;
 
     /// <summary>
     /// Saves after every change, so little is lost if the program closes suddenly. If saving
