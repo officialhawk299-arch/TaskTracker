@@ -1,8 +1,8 @@
 # Agile board content
 
-Copy these cards to your own Trello board. The status shown is the real status on 31 December 2026.
+Copy these cards to your own Trello board. The status shown is the real status on 1 January 2027.
 
-- **Use the real dates.** All the "Done" cards were built with Claude in one session on 31 December 2026. Don't spread them over earlier dates.
+- **Use the real dates.** Claude built the "Done" cards on the dates shown. Don't change them to other dates.
 - **Keep it up to date.** Move a card when you really start or finish it, and take a screenshot each time.
 
 Suggested lists: **Backlog, To do, Doing, Done**
@@ -22,23 +22,23 @@ Suggested lists: **Backlog, To do, Doing, Done**
 | Failure tests | As a user, I want file problems handled so that my data is safe. | Damaged, locked and unsaveable files are tested | `4148545` |
 | UML diagrams | As a marker, I want diagrams that match the code so that I can follow the design. | Class and sequence diagrams match the code | `b81de0d` |
 
-## Sprint 2: check it and collect evidence - To do
+## Sprint 2: improve it and collect evidence (started 1 January 2027)
 
-| Card | Done when |
-|---|---|
-| Open and run the solution in Visual Studio 2026 | It builds, runs and passes every test there |
-| Learn the code | I can explain each folder and pattern without notes |
-| Debug a bug in Visual Studio | I have breakpoint, watch and call stack screenshots |
-| Put the project on GitHub | The repository, commits and README are visible |
-| Finish the design document | Every [ADD] and [WRITE] marker is replaced |
-| Record the screencast | It is under 10 minutes and covers Task 4 |
+| Card | User story or "done when" | Acceptance criteria | Status |
+|---|---|---|---|
+| Open and run in Visual Studio 2026 | It builds, runs and passes every test there | 48 of 48 tests pass | Done 1 January (by Claude) |
+| Check title length early | As a user, I want to know at once if a title is too long so that I don't lose the form. | A title over 80 characters is asked for again straight away; a test covers it | Done 1 January, `f28e725` |
+| Never reuse an ID | As a manager, I want IDs to stay unique so that the log is never confusing. | After deleting the newest task, the next task gets a new number, even after a restart | Done 1 January, `297f7ca` |
+| Filter by status | As a user, I want to list only tasks in one status so that long lists are easier to read. | The menu offers a status and shows only matching tasks | Done 1 January, `d52a933` |
+| Learn the code | I can explain each folder and pattern without notes | I can answer the practice questions in the walkthrough | To do |
+| Debug a bug in Visual Studio | I have breakpoint, watch and call stack screenshots | The reflection is in my own words | To do |
+| Put the project on GitHub | The repository, commits and README are visible | Screenshots are in the design document | To do |
+| Finish the design document | Every [ADD] and [WRITE] marker is replaced | | To do |
+| Record the screencast | It is under 10 minutes and covers Task 4 | | To do |
 
 ## Backlog: real improvements still to make
 
-These are real gaps, and good ones to code yourself in Visual Studio. Each gives you a genuine commit and board update.
-
 | Card | User story | Acceptance criteria |
 |---|---|---|
-| Check title length early | As a user, I want to know at once if a title is too long so that I don't lose the form. | A title over 80 characters is asked for again straight away; a test covers it |
-| Never reuse an ID | As a manager, I want IDs to stay unique so that the log is never confusing. | After deleting the newest task, the next task gets a new number, even after a restart |
-| Filter by status | As a user, I want to list only tasks in one status so that long lists are easier to read. | The menu offers a status and shows only matching tasks |
+| Fit the table in a narrow window | As a user, I want each task on one line so that the list is easy to read. | No row wraps in the default Visual Studio console window |
+| Edit bug severity and feature hours | As a user, I want to correct these details so that I don't have to delete the task and add it again. | The edit form asks for them, for the right kind of task only |
