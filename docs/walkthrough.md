@@ -48,10 +48,4 @@ The sequence diagram shows the same steps.
 | `tasks.json` cannot be opened | Closes, so the file is not overwritten |
 | The log cannot be written | Shows a warning and carries on |
 
-## Questions to practise
 
-1. Why is `TaskItem` abstract?
-2. What would you change to add a "Research" task?
-3. Why does `UpdateDetails` check every value before changing any?
-4. Why does `Save` write to a temporary file first?
-5. Why must a list be in order for binary search?
