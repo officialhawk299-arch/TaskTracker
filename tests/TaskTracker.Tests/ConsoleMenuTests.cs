@@ -49,10 +49,14 @@ public class ConsoleMenuTests
     }
 
     [TestMethod]
-    public void ChangeStatus_RejectsSkippingAStep()
+    public void ChangeStatus_RejectsSkippingAStepAndUpdatesTheStatusList()
     {
         Assert.Contains("Problem: A task cannot move from ToDo to Done.", Run("5", "1", "3", "0"));
         Assert.Contains("Task 1 is now InProgress.", Run("5", "1", "2", "0"));
+
+        string inProgress = Run("3", "2", "0");
+        Assert.Contains("Write notes", inProgress);
+        Assert.DoesNotContain("Fix login", inProgress);
     }
 
     [TestMethod]
