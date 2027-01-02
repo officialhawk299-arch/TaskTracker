@@ -1,6 +1,6 @@
 # How to investigate the JSON bug in Visual Studio
 
-This lets you see the real bug for yourself. Claude ran these steps on 1 January 2027, and those screenshots are in `docs/evidence`. Repeat them yourself before you write your reflection, and say that you went back to the failing version to investigate it.
+This lets you see the real bug for yourself. The steps were first run on 1 January 2027, and those screenshots are in `docs/evidence`. Repeat them yourself before you write your reflection, and say that you went back to the failing version to investigate it.
 
 1. Commit any changes of your own first.
 2. In Visual Studio, open **View > Terminal** and go to the failing version: `git switch --detach 068714f`

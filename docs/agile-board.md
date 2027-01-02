@@ -24,7 +24,7 @@ Lists: **Backlog, To Do, Doing, Done**
 
 | Card | User story or "done when" | Acceptance criteria | Status |
 |---|---|---|---|
-| Open and run in Visual Studio 2026 | It builds, runs and passes every test there | 48 of 48 tests pass | Done 1 January (by Claude) |
+| Open and run in Visual Studio 2026 | It builds, runs and passes every test there | 48 of 48 tests pass | Done 1 January |
 | Check title length early | As a user, I want to know at once if a title is too long so that I don't lose the form. | A title over 80 characters is asked for again straight away; a test covers it | Done 1 January, `ae35ef1` |
 | Never reuse an ID | As a manager, I want IDs to stay unique so that the log is never confusing. | After deleting the newest task, the next task gets a new number, even after a restart | Done 1 January, `140a7f9` |
 | Filter by status | As a user, I want to list only tasks in one status so that long lists are easier to read. | The menu offers a status and shows only matching tasks | Done 1 January, `a32ad5c` |
