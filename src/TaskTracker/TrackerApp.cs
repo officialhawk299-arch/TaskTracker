@@ -12,7 +12,7 @@ namespace TaskTracker;
 /// <summary>Creates the parts of the program, connects them, and starts the menu.</summary>
 public static class TrackerApp
 {
-    /// <returns>0 if the program ran normally, or 1 if the saved tasks could not be opened.</returns>
+    /// <returns>0 if the program ran normally, or 1 if it had to close because of an error.</returns>
     public static int Run(string dataFolder, TextReader input, TextWriter output)
     {
         var log = new TextFileLog(Path.Combine(dataFolder, "activity-log.txt"));
@@ -41,7 +41,19 @@ public static class TrackerApp
             output.WriteLine("Starting with an empty task list.");
         }
 
-        new ConsoleMenu(service, new ReportService(service, dataFolder), log, input, output).Run();
+        try
+        {
+            new ConsoleMenu(service, new ReportService(service, dataFolder), log, input, output).Run();
+        }
+        catch (Exception ex)
+        {
+            // Last resort: the menu already handles the errors it expects. Anything else is a fault
+            // in the program, so record it and close with a clear message instead of crashing.
+            log.Error($"Unexpected {ex.GetType().Name}: {ex.Message}");
+            output.WriteLine("Something unexpected went wrong, so the program will close.");
+            output.WriteLine("Every change that was saved is safe. The details are in activity-log.txt.");
+            return 1;
+        }
         log.Info("Program closed");
         return 0;
     }

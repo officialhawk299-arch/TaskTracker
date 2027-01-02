@@ -95,4 +95,21 @@ public class TrackerAppTests
         Assert.Contains("Problem: Could not save", screen);
         Assert.Contains("[ERROR] Could not save", LogText);
     }
+
+    [TestMethod]
+    public void UnexpectedError_IsLoggedAndClosesWithAMessage()
+    {
+        var output = new StringWriter();
+        int exitCode = TrackerApp.Run(_folder, new BrokenReader(), output);
+
+        Assert.AreEqual(1, exitCode);
+        Assert.Contains("Something unexpected went wrong", output.ToString());
+        Assert.Contains("[ERROR] Unexpected NotSupportedException: Keyboard fault", LogText);
+    }
+
+    /// <summary>Stands in for a fault that the program does not expect.</summary>
+    private sealed class BrokenReader : TextReader
+    {
+        public override string? ReadLine() => throw new NotSupportedException("Keyboard fault");
+    }
 }
