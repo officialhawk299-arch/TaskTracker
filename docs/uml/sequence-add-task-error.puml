@@ -1,0 +1,35 @@
+@startuml
+title Adding a task when a value breaks a rule
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam maxMessageSize 190
+skinparam participantBackgroundColor #F4F6FA
+skinparam participantBorderColor #1F3A5F
+hide footbox
+autonumber
+actor User
+participant ":ConsoleMenu" as Menu
+participant ":TaskService" as Service
+participant ":TaskItem\nFactory" as Factory
+participant "task:\nTaskItem" as Task
+participant ":TextFileLog" as Log
+User -> Menu : enter details
+activate Menu
+Menu -> Service : AddTask\n(kind, details)
+activate Service
+Service -> Factory : Create(kind,\nid, details)
+activate Factory
+create Task
+Factory -> Task : new
+note right of Task : The constructor\nchecks every value.
+Task --> Factory : InvalidTask\nException
+Factory --> Service : InvalidTask\nException
+deactivate Factory
+Service --> Menu : InvalidTask\nException
+deactivate Service
+note over Service : Nothing is added or saved.
+Menu --> User : "Problem: {message}"
+Menu -> Log : Error(message)
+deactivate Menu
+@enduml

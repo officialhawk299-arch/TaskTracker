@@ -1,23 +1,20 @@
 @startuml
-title Task & Project Tracker - Sequence diagram: adding a task
+title Adding a task: from the user to the service
 skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam participantBackgroundColor #F4F6FA
+skinparam participantBorderColor #1F3A5F
+hide footbox
 autonumber
 actor User
 participant ":ConsoleMenu" as Menu
 participant ":InputReader" as Reader
 participant ":TaskService" as Service
-participant ":TaskItemFactory" as Factory
-participant "task:TaskItem" as Task
-participant ":InMemoryRepository" as Repo
-participant ":FileIdSequence" as Ids
-participant ":JsonFileStore" as Store
-participant ":ActivityLogObserver" as Observer
-participant ":TextFileLog" as Log
-
 User -> Menu : choose "Add a task"
 activate Menu
 loop for each detail
-  Menu -> Reader : ReadChoice / ReadText / ReadDate
+  Menu -> Reader : ReadText, ReadDate\nor ReadChoice
   activate Reader
   Reader -> User : show question
   User --> Reader : answer
@@ -26,42 +23,9 @@ loop for each detail
 end
 Menu -> Service : AddTask(kind, details)
 activate Service
-Service -> Ids : Next(highest ID in use)
-Ids --> Service : id
-Service -> Factory : Create(kind, id, details)
-activate Factory
-create Task
-Factory -> Task : new (subclass chosen by kind)
-alt details are valid
-  Factory --> Service : task
-  deactivate Factory
-  Service -> Ids : MarkUsed(id)
-  Service -> Repo : Add(task)
-  Service -> Repo : GetAll()
-  Repo --> Service : all tasks
-  Service -> Store : Save(all tasks)
-  activate Store
-  Store -> Store : write tasks.json
-  Store --> Service
-  deactivate Store
-  loop for each observer
-    Service -> Observer : OnTaskChanged(description)
-    activate Observer
-    Observer -> Log : Info(description)
-    Observer --> Service
-    deactivate Observer
-  end
-  Service --> Menu : task
-  Menu --> User : "Added task {id}."
-else a value breaks a rule
-  activate Factory
-  Task --> Factory : InvalidTaskException
-  Factory --> Service : InvalidTaskException
-  deactivate Factory
-  Service --> Menu : InvalidTaskException
-  deactivate Service
-  Menu -> Log : Error(message)
-  Menu --> User : "Problem: {message}"
-end
+ref over Service : Create and save\n(next diagram)
+Service --> Menu : task
+deactivate Service
+Menu --> User : "Added task {id}."
 deactivate Menu
 @enduml

@@ -1,0 +1,28 @@
+@startuml
+title Start-up
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #F4F6FA
+skinparam classBorderColor #1F3A5F
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFF8DC
+hide empty members
+skinparam nodesep 14
+class Program
+class AppPaths <<static>> {
+  + {static} FindDataFolder(): string
+}
+class TrackerApp <<static>> {
+  + {static} Run(dataFolder, input, output): int
+}
+class ConsoleMenu
+class TaskService
+class ReportService
+Program ..> AppPaths
+Program ..> TrackerApp
+TrackerApp ..> ConsoleMenu : <<create>>
+TrackerApp ..> TaskService : <<create>>
+TrackerApp ..> ReportService : <<create>>
+@enduml

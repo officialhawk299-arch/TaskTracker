@@ -1,0 +1,50 @@
+@startuml
+title The menu and reports
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #F4F6FA
+skinparam classBorderColor #1F3A5F
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFF8DC
+hide empty members
+skinparam nodesep 18
+class ConsoleMenu {
+  + Run(): void
+}
+class InputReader {
+  + ReadText(question, current, maxLength): string
+  + ReadNumber(question, minimum, maximum): int
+  + ReadDate(question, current): DateOnly
+  + ReadChoice<T>(question, current): T
+  + Confirm(question): bool
+}
+class TaskTablePrinter {
+  + Print(tasks, today): void
+}
+class TaskService
+interface IActivityLog
+class ReportService {
+  {static} + UpcomingDays: int = 7 {readOnly}
+  + Build(): TaskReport
+  + Export(formatter: IReportFormatter): string
+}
+class TaskReport <<record>>
+interface IReportFormatter {
+  + FileExtension: string {readOnly}
+  + Format(report: TaskReport): string
+}
+class TextReportFormatter
+class CsvReportFormatter
+ConsoleMenu *--> InputReader
+ConsoleMenu *--> TaskTablePrinter
+ConsoleMenu ---> ReportService
+ConsoleMenu ---> IActivityLog
+ConsoleMenu ---> TaskService
+ReportService -left-> TaskService
+ReportService ..> TaskReport : <<create>>
+ReportService ..> IReportFormatter
+IReportFormatter <|.. TextReportFormatter
+IReportFormatter <|.. CsvReportFormatter
+@enduml

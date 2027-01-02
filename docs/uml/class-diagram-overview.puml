@@ -1,0 +1,43 @@
+@startuml
+title Overview: the main classes and the three design patterns
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #F4F6FA
+skinparam classBorderColor #1F3A5F
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFF8DC
+hide empty members
+skinparam nodesep 14
+class ConsoleMenu
+class ReportService
+class TaskService
+class TaskItemFactory #DDEBF7
+abstract class TaskItem
+class GeneralTask
+class BugTask
+class FeatureTask
+interface ITaskSortStrategy #E2F0D9
+interface ITaskObserver #FCE4D6
+interface "IRepository<T>" as IRepository
+interface "IDataStore<T>" as IDataStore
+
+ConsoleMenu --> TaskService
+ConsoleMenu --> ReportService
+ReportService -> TaskService
+TaskService --> TaskItemFactory
+TaskService --> IRepository
+TaskService --> IDataStore
+TaskService o--> "0..*" ITaskObserver
+TaskService ..> ITaskSortStrategy
+TaskItemFactory ..> TaskItem : <<create>>
+TaskItem <|-- GeneralTask
+TaskItem <|-- BugTask
+TaskItem <|-- FeatureTask
+legend right
+  <back:#DDEBF7>  Factory  </back>   creates the right kind of task
+  <back:#E2F0D9>  Strategy  </back>  swaps the sort order
+  <back:#FCE4D6>  Observer  </back>  is told when a task changes
+end legend
+@enduml

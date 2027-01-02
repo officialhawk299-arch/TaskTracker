@@ -1,0 +1,52 @@
+@startuml
+title Storage
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #F4F6FA
+skinparam classBorderColor #1F3A5F
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFF8DC
+hide empty members
+skinparam nodesep 16
+class TaskService
+interface "IRepository<T : IIdentifiable>" as IRepository {
+  + Count: int {readOnly}
+  + Add(item: T): void
+  + Remove(id: int): bool
+  + GetAll(): List<T>
+}
+class "InMemoryRepository<T>" as InMemoryRepository {
+  - _items: SortedDictionary<int, T>
+}
+interface "IDataStore<T>" as IDataStore {
+  + Load(): List<T>
+  + Save(items): void
+}
+class "JsonFileStore<T : IIdentifiable>" as JsonFileStore {
+  - filePath: string
+}
+interface IIdSequence {
+  + Next(highestInUse: int): int
+  + MarkUsed(id: int): void
+}
+class FileIdSequence {
+  - filePath: string
+}
+interface IIdentifiable
+TaskService --> IRepository
+TaskService --> IDataStore
+TaskService --> IIdSequence
+IRepository <|.. InMemoryRepository
+IDataStore <|.. JsonFileStore
+IIdSequence <|.. FileIdSequence
+InMemoryRepository ..> IIdentifiable
+JsonFileStore ..> IIdentifiable
+note bottom of FileIdSequence
+  **Interfaces**
+  The service does not know how
+  or where tasks are stored, so
+  tests can swap in simple fakes.
+end note
+@enduml

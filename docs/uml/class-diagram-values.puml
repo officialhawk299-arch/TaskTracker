@@ -1,0 +1,54 @@
+@startuml
+title The values a task can have
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #F4F6FA
+skinparam classBorderColor #1F3A5F
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFF8DC
+hide empty members
+skinparam nodesep 45
+abstract class TaskItem
+class BugTask
+class TaskDetails <<record>> {
+  + Title: string
+  + Project: string
+  + Assignee: string
+  + DueDate: DateOnly
+  + Priority: TaskPriority
+  + Severity: BugSeverity
+  + EstimatedHours: int
+}
+class TaskItemFactory #DDEBF7
+enum TaskState {
+  ToDo
+  InProgress
+  Done
+}
+enum TaskPriority {
+  Low
+  Medium
+  High
+  Critical
+}
+enum TaskKind {
+  General
+  Bug
+  Feature
+}
+enum BugSeverity {
+  Minor
+  Major
+  Blocker
+}
+TaskItem --> TaskState : + State
+TaskItem ..> TaskKind
+TaskItem --> TaskPriority : + Priority
+TaskItem <|-- BugTask
+BugTask --> BugSeverity : + Severity
+TaskItemFactory ..> TaskDetails
+TaskDetails --> TaskPriority
+TaskDetails --> BugSeverity
+@enduml

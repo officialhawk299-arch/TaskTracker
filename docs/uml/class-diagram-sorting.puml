@@ -1,0 +1,54 @@
+@startuml
+title Searching, sorting and the Strategy pattern
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #F4F6FA
+skinparam classBorderColor #1F3A5F
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFF8DC
+hide empty members
+skinparam nodesep 20
+interface "IComparer<T>" as IComparer {
+  + Compare(x: T, y: T): int
+}
+interface ITaskSortStrategy #E2F0D9 {
+  + Name: string {readOnly}
+}
+class DueDateSort #E2F0D9
+class PrioritySort #E2F0D9
+class UrgencySort #E2F0D9 {
+  - today: DateOnly
+}
+class SortAlgorithms <<static>> {
+  + {static} MergeSort<T>(items, comparer): List<T>
+  + {static} InsertionSort<T>(items, comparer): List<T>
+}
+class "CountingComparer<T>" as CountingComparer {
+  + Count: int {readOnly}
+  + Compare(x: T, y: T): int
+}
+class SearchAlgorithms <<static>> {
+  + {static} BinarySearchById<T>(sortedById, id: int): T
+  + {static} LinearSearch<T>(items, matches): List<T>
+}
+interface IIdentifiable {
+  + Id: int {readOnly}
+}
+SortAlgorithms ..> IComparer
+IComparer <|-- ITaskSortStrategy : <<bind>> T = TaskItem
+IComparer <|.. CountingComparer
+ITaskSortStrategy <|.. UrgencySort
+ITaskSortStrategy <|.. PrioritySort
+ITaskSortStrategy <|.. DueDateSort
+PrioritySort *--> DueDateSort : - _byDueDate
+SearchAlgorithms ..> IIdentifiable
+SearchAlgorithms -right[hidden]- SortAlgorithms
+note as N1
+  **Strategy pattern**
+  The same merge sort works
+  with any of these orders.
+end note
+N1 .left. ITaskSortStrategy
+@enduml

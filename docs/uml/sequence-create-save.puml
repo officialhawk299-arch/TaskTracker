@@ -1,0 +1,40 @@
+@startuml
+title Adding a task: create, save and log
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam participantBackgroundColor #F4F6FA
+skinparam participantBorderColor #1F3A5F
+hide footbox
+autonumber
+participant ":Console\nMenu" as Menu
+participant ":Task\nService" as Service
+participant ":TaskItem\nFactory" as Factory
+participant "task:\nTaskItem" as Task
+participant ":FileId\nSequence" as Ids
+participant ":InMemory\nRepository" as Repo
+participant ":JsonFile\nStore" as Store
+participant ":ActivityLog\nObserver" as Observer
+participant ":TextFile\nLog" as Log
+Menu -> Service : AddTask\n(kind, details)
+activate Service
+Service -> Ids : Next(highest ID in use)
+Ids --> Service : id
+Service -> Factory : Create(kind,\nid, details)
+activate Factory
+create Task
+Factory -> Task : new
+Factory --> Service : task
+deactivate Factory
+Service -> Ids : MarkUsed(id)
+Service -> Repo : Add(task)
+Service -> Store : Save(all tasks)
+loop for each observer
+  Service -> Observer : OnTaskChanged(description)
+  activate Observer
+  Observer -> Log : Info
+  deactivate Observer
+end
+Service --> Menu : task
+deactivate Service
+@enduml

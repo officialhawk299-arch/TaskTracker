@@ -1,0 +1,36 @@
+@startuml
+title Error handling
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #F4F6FA
+skinparam classBorderColor #1F3A5F
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFF8DC
+hide empty members
+skinparam nodesep 14
+class Exception
+abstract class TrackerException
+class InvalidTaskException
+class TaskNotFoundException
+class DuplicateIdException
+class DataFileException {
+  + BackupName: string {readOnly}
+}
+class InputCancelledException
+class InputEndedException
+Exception <|-- InputCancelledException
+Exception <|-- InputEndedException
+Exception <|-- TrackerException
+TrackerException <|-- InvalidTaskException
+TrackerException <|-- TaskNotFoundException
+TrackerException <|--- DuplicateIdException
+TrackerException <|--- DataFileException
+note right of Exception
+  **Who handles what**
+  ConsoleMenu handles the types below.
+  TrackerApp handles DataFileException
+  while the saved tasks are loading.
+end note
+@enduml

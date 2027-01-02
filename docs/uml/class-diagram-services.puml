@@ -1,0 +1,56 @@
+@startuml
+title The task service and the Observer pattern
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam classBackgroundColor #F4F6FA
+skinparam classBorderColor #1F3A5F
+skinparam arrowColor #333333
+skinparam noteBackgroundColor #FFF8DC
+hide empty members
+skinparam nodesep 30
+class TaskService {
+  + Today: DateOnly {readOnly}
+  + Subscribe(observer: ITaskObserver): void
+  + Load(): void
+  + AddTask(kind, details): TaskItem
+  + UpdateTask(id, title, project, assignee, dueDate, priority): void
+  + ChangeState(id, newState): void
+  + DeleteTask(id): void
+  + GetAll(): List<TaskItem>
+  + GetById(id): TaskItem
+  + SearchText(text): List<TaskItem>
+  + GetByState(state): List<TaskItem>
+  + GetSorted(strategy: ITaskSortStrategy): List<TaskItem>
+  + GetOverdue(): List<TaskItem>
+  + GetUpcoming(days): List<TaskItem>
+  - SortByDueDate(matches): List<TaskItem>
+  - HighestId(): int
+  - SaveAndNotify(description): void
+}
+class TaskItemFactory #DDEBF7
+interface ITaskObserver #FCE4D6 {
+  + OnTaskChanged(description): void
+}
+class ActivityLogObserver #FCE4D6
+interface IActivityLog {
+  + LastError: string {readOnly}
+  + Info(message): void
+  + Error(message): void
+}
+class TextFileLog {
+  - filePath: string
+}
+note right of ITaskObserver
+  **Observer pattern**
+  The service announces a
+  change. It does not know
+  what each observer does.
+end note
+TaskService -down-> TaskItemFactory
+TaskService o--> "0..*" ITaskObserver : - _observers
+ITaskObserver <|.. ActivityLogObserver
+ActivityLogObserver --> IActivityLog
+IActivityLog <|.. TextFileLog
+@enduml
