@@ -28,6 +28,9 @@ Lists: **Backlog, To Do, Doing, Done**
 | Check title length early | As a user, I want to know at once if a title is too long so that I don't lose the form. | A title over 80 characters is asked for again straight away; a test covers it | Done 1 January, `ae35ef1` |
 | Never reuse an ID | As a manager, I want IDs to stay unique so that the log is never confusing. | After deleting the newest task, the next task gets a new number, even after a restart | Done 1 January, `140a7f9` |
 | Filter by status | As a user, I want to list only tasks in one status so that long lists are easier to read. | The menu offers a status and shows only matching tasks | Done 1 January, `a32ad5c` |
+| Detailed edit log | As a manager, I want to see what changed in an edit so that I can trace mistakes. | Each edit records the old and new value of every field that changed; a test covers it | Done 2 January, `3178b4c` |
+| Handle unexpected errors | As a user, I want a clear message if something goes wrong so that I know my saved tasks are safe. | The error is logged and the program closes with a message; a test covers it | Done 2 January, `690e525` |
+| Test every menu option | As a developer, I want each option tested so that a change cannot break one unnoticed. | Every menu option is used in a test; 61 of 61 tests pass | Done 2 January, `1308a6d` |
 | Learn the code | I can explain each folder and pattern without notes | I can answer the practice questions in the walkthrough | To do |
 | Debug a bug in Visual Studio | I have breakpoint, watch and call stack screenshots | The reflection is in my own words | Doing: screenshots taken 1 January, reflection drafted 2 January |
 | Put the project on GitHub | The repository, commits and README are visible | https://github.com/officialhawk299-arch/TaskTracker | Done, 1 Jan 2027 |

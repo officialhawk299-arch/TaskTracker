@@ -47,5 +47,6 @@ The sequence diagram shows the same steps.
 | `tasks.json` damaged | Makes a copy, then starts with an empty list |
 | `tasks.json` cannot be opened | Closes, so the file is not overwritten |
 | The log cannot be written | Shows a warning and carries on |
+| Anything unexpected | `TrackerApp` logs it and closes with a clear message |
 
 
