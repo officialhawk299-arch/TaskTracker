@@ -45,8 +45,18 @@ public class TaskService(
         DateOnly dueDate, TaskPriority priority)
     {
         TaskItem task = GetById(id);
+        // Keep the old values, so the log can say exactly what changed.
+        var before = (task.Title, task.Project, task.Assignee, task.DueDate, task.Priority);
         task.UpdateDetails(title, project, assignee, dueDate, priority);
-        SaveAndNotify($"Updated task {id} \"{task.Title}\"");
+
+        var changes = new List<string>();
+        AddChange(changes, "title", before.Title, task.Title);
+        AddChange(changes, "project", before.Project, task.Project);
+        AddChange(changes, "assignee", before.Assignee, task.Assignee);
+        AddChange(changes, "due date", $"{before.DueDate:yyyy-MM-dd}", $"{task.DueDate:yyyy-MM-dd}");
+        AddChange(changes, "priority", before.Priority.ToString(), task.Priority.ToString());
+        SaveAndNotify($"Updated task {id} \"{task.Title}\": " +
+            (changes.Count == 0 ? "nothing changed" : string.Join(", ", changes)));
     }
 
     public void ChangeState(int id, TaskState newState)
@@ -92,6 +102,12 @@ public class TaskService(
 
     private List<TaskItem> SortByDueDate(Predicate<TaskItem> matches) =>
         SortAlgorithms.MergeSort(SearchAlgorithms.LinearSearch(repository.GetAll(), matches), new DueDateSort());
+
+    private static void AddChange(List<string> changes, string field, string before, string after)
+    {
+        if (before != after)
+            changes.Add($"{field} \"{before}\" -> \"{after}\"");
+    }
 
     private int HighestId() => repository.Count == 0 ? 0 : repository.GetAll()[^1].Id;
 

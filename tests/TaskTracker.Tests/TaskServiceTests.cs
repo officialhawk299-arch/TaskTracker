@@ -63,6 +63,18 @@ public class TaskServiceTests
     }
 
     [TestMethod]
+    public void UpdateTask_TellsObserversExactlyWhatChanged()
+    {
+        int id = Add("Draft").Id;
+        _service.UpdateTask(id, "Draft", "Website", "Asha", new DateOnly(2027, 1, 20), TaskPriority.Medium);
+        Assert.AreEqual("Updated task 1 \"Draft\": assignee \"Sam\" -> \"Asha\", " +
+            "due date \"2027-01-15\" -> \"2027-01-20\"", _observer.Messages[^1]);
+
+        _service.UpdateTask(id, "Draft", "Website", "Asha", new DateOnly(2027, 1, 20), TaskPriority.Medium);
+        Assert.EndsWith("nothing changed", _observer.Messages[^1]);
+    }
+
+    [TestMethod]
     public void SearchText_ChecksTitleAndAssigneeIgnoringCase()
     {
         Add("Fix login");
