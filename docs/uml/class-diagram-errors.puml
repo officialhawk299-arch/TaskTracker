@@ -31,6 +31,7 @@ note right of Exception
   **Who handles what**
   ConsoleMenu handles the types below.
   TrackerApp handles DataFileException
-  while the saved tasks are loading.
+  while the saved tasks are loading, and
+  logs any Exception it does not expect.
 end note
 @enduml

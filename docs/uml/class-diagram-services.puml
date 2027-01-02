@@ -26,6 +26,7 @@ class TaskService {
   + GetOverdue(): List<TaskItem>
   + GetUpcoming(days): List<TaskItem>
   - SortByDueDate(matches): List<TaskItem>
+  {static} - AddChange(changes, field, before, after): void
   - HighestId(): int
   - SaveAndNotify(description): void
 }
